@@ -1,0 +1,46 @@
+# build output
+build/
+build-*/
+bin/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+*.o
+*.a
+*.so
+
+# experiment output (meta.json/logs have absolute paths, hostnames, tool versions)
+runs/
+analysis/
+*.log
+*.jsonl
+*.pcap
+*.pcapng
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# secrets / local config
+.env
+.env.*
+*.pem
+*.key
+*.crt
+secrets.*
+credentials*.json
+*.local.json
+
+# editor / os junk
+.vscode/
+.idea/
+.cache/
+*.swp
+*~
+.DS_Store
+

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "policy_id": "controller-policy-v1",
+  "frozen_for_primary_evaluation": true,
+  "quality_levels": 
+  {
+    "high_kbps":    2000,
+    "medium_kbps":  1000,
+    "low_kbps":     300
+  },
+  "reactive": 
+  {
+    "severe_video_bps":     500000,
+    "recovery_video_bps":   900000
+  },
+  "proactive": 
+  {
+    "severe_video_bps":         500000,
+    "forecast_video_bps":       700000,
+    "recovery_video_bps":       900000,
+    "declining_observations":   3
+  },
+  "sensitivity_variants": 
+  {
+    "conservative": 
+    {
+      "forecast_video_bps":         600000,
+      "declining_observations":     3
+    },
+    "baseline": 
+    {
+      "forecast_video_bps":         700000,
+      "declining_observations":     3
+    },
+    "aggressive": 
+    {
+      "forecast_video_bps":         800000,
+      "declining_observations":     2
+    }
+  },
+  "evaluation": 
+  {
+    "false_alarm_window_s":     6,
+    "pilot_phase":              "pilot",
+    "primary_phase":            "evaluation"
+  }
+}

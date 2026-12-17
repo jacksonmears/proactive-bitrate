@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "namespace": "pac-sender",
+  "interface": "pac-s-veth",
+  "scenarios": {
+    "stable": {
+      "description": "Constant capacity with low delay and no configured loss.",
+      "stages": [
+        {
+          "at_s": 0,
+          "duration_s": 12,
+          "rate_kbit": 10000,
+          "delay_ms": 5,
+          "loss_percent": 0,
+          "limit_packets": 1000
+        }
+      ]
+    },
+    "gradual_decline": {
+      "description": "Three capacity stages to test response to a gradual decline.",
+      "stages": [
+        {
+          "at_s": 0,
+          "duration_s": 4,
+          "rate_kbit": 10000,
+          "delay_ms": 5,
+          "loss_percent": 0,
+          "limit_packets": 1000
+        },
+        {
+          "at_s": 4,
+          "duration_s": 4,
+          "rate_kbit": 2000,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 500
+        },
+        {
+          "at_s": 8,
+          "duration_s": 4,
+          "rate_kbit": 500,
+          "delay_ms": 100,
+          "loss_percent": 0,
+          "limit_packets": 100
+        }
+      ]
+    },
+    "abrupt_drop": {
+      "description": "Stable capacity followed by an abrupt bottleneck.",
+      "stages": [
+        {
+          "at_s": 0,
+          "duration_s": 6,
+          "rate_kbit": 10000,
+          "delay_ms": 5,
+          "loss_percent": 0,
+          "limit_packets": 1000
+        },
+        {
+          "at_s": 6,
+          "duration_s": 6,
+          "rate_kbit": 500,
+          "delay_ms": 100,
+          "loss_percent": 0,
+          "limit_packets": 100
+        }
+      ]
+    },
+    "loss": {
+      "description": "High capacity with a configured packet-loss stage.",
+      "stages": [
+        {
+          "at_s": 0,
+          "duration_s": 12,
+          "rate_kbit": 10000,
+          "delay_ms": 20,
+          "loss_percent": 3,
+          "limit_packets": 300
+        }
+      ]
+    },
+    "fluctuating": {
+      "description": "Repeated capacity and delay changes.",
+      "stages": [
+        {
+          "at_s": 0,
+          "duration_s": 3,
+          "rate_kbit": 10000,
+          "delay_ms": 5,
+          "loss_percent": 0,
+          "limit_packets": 1000
+        },
+        {
+          "at_s": 3,
+          "duration_s": 3,
+          "rate_kbit": 2000,
+          "delay_ms": 30,
+          "loss_percent": 1,
+          "limit_packets": 500
+        },
+        {
+          "at_s": 6,
+          "duration_s": 3,
+          "rate_kbit": 10000,
+          "delay_ms": 5,
+          "loss_percent": 0,
+          "limit_packets": 1000
+        },
+        {
+          "at_s": 9,
+          "duration_s": 3,
+          "rate_kbit": 500,
+          "delay_ms": 100,
+          "loss_percent": 2,
+          "limit_packets": 100
+        }
+      ]
+    },
+    "gradual_ramp": {
+      "description": "Follow-up (2026-11-18): one-second capacity steps from 2400 to 400 kbit/s so delivered video rate passes through the 500-700 kbit/s forecast band before the severe (<=500 kbit/s) stage. Constant delay/limit isolate capacity. Added after the primary matrix showed gradual_decline jumps past the forecast band in one feedback sample.",
+      "stages": [
+        {
+          "at_s": 0,
+          "duration_s": 4,
+          "rate_kbit": 10000,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 4,
+          "duration_s": 1,
+          "rate_kbit": 2400,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 5,
+          "duration_s": 1,
+          "rate_kbit": 1800,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 6,
+          "duration_s": 1,
+          "rate_kbit": 1400,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 7,
+          "duration_s": 1,
+          "rate_kbit": 1100,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 8,
+          "duration_s": 1,
+          "rate_kbit": 850,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 9,
+          "duration_s": 1,
+          "rate_kbit": 650,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 10,
+          "duration_s": 1,
+          "rate_kbit": 500,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        },
+        {
+          "at_s": 11,
+          "duration_s": 7,
+          "rate_kbit": 400,
+          "delay_ms": 20,
+          "loss_percent": 0,
+          "limit_packets": 100
+        }
+      ]
+    }
+  }
+}

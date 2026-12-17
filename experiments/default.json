@@ -1,0 +1,23 @@
+{
+  "schema_version":     1,
+  "phase":              "pilot",
+  "controller_policy":  "experiments/controller_policy_v1.json",
+  "media": 
+  {
+    "input":        "media_samples/samplelib-720p-30s.mp4",
+    "duration_s":   12
+  },
+  "network": 
+  {
+    "scenario":             "abrupt_drop",
+    "priority_profile":     "none"
+  },
+  "controller":             "reactive",
+  "feedback_interval_ms":   1000,
+  "ports": 
+  {
+    "video":    5000,
+    "audio":    5002,
+    "feedback": 6000
+  }
+}
